@@ -1,0 +1,95 @@
+{
+  "id": "unreal-exporter",
+  "name": "Unreal Exporter",
+  "type": "process",
+  "entry": "processor.py",
+  "version": "0.0.1",
+  "author": "Paolo Falomo",
+  "description": "Imports the generated mesh into Unreal Engine using Python Remote Execution.",
+  "nodes": [
+    {
+      "id": "export_to_unreal",
+      "name": "Export to Unreal",
+      "input": "mesh",
+      "output": "mesh",
+      "params_schema": [
+        {
+          "id": "project_name",
+          "label": "Project Name",
+          "type": "string",
+          "default": "",
+          "tooltip": "Filter by Unreal project name (optional, leave empty for first active editor)"
+        },
+        {
+          "id": "destination_path",
+          "label": "Destination Path",
+          "type": "string",
+          "default": "/Game/Models",
+          "tooltip": "Destination folder in Unreal (e.g. /Game/Models)"
+        },
+        {
+          "id": "asset_name",
+          "label": "Asset Name",
+          "type": "string",
+          "default": "",
+          "tooltip": "Name of the asset in Unreal (leave empty to use original file name)"
+        },
+        {
+          "id": "use_subfolder",
+          "label": "Create Subfolder",
+          "type": "select",
+          "default": "true",
+          "options": [
+            { "value": "true", "label": "Yes" },
+            { "value": "false", "label": "No" }
+          ],
+          "tooltip": "Create a subfolder named after the asset under the destination path."
+        },
+        {
+          "id": "organize_materials_textures",
+          "label": "Materials/Textures in Subfolders",
+          "type": "select",
+          "default": "true",
+          "options": [
+            { "value": "true", "label": "Yes" },
+            { "value": "false", "label": "No" }
+          ],
+          "tooltip": "Organize materials and textures into dedicated 'Materials' and 'Textures' subfolders."
+        },
+        {
+          "id": "auto_generate_collision",
+          "label": "Auto Generate Collision",
+          "type": "select",
+          "default": "true",
+          "options": [
+            { "value": "true", "label": "Yes" },
+            { "value": "false", "label": "No" }
+          ],
+          "tooltip": "Automatically generate simplified collision (NDOP18) on the imported static mesh."
+        },
+        {
+          "id": "import_materials_textures",
+          "label": "Import Materials & Textures",
+          "type": "select",
+          "default": "true",
+          "options": [
+            { "value": "true", "label": "Yes" },
+            { "value": "false", "label": "No" }
+          ],
+          "tooltip": "Import materials and textures embedded in the GLB/FBX file."
+        },
+        {
+          "id": "auto_save",
+          "label": "Auto Save",
+          "type": "select",
+          "default": "true",
+          "options": [
+            { "value": "true", "label": "Yes" },
+            { "value": "false", "label": "No" }
+          ],
+          "tooltip": "Automatically save the imported asset in the project directory."
+        }
+      ]
+    }
+  ]
+}
